@@ -1,10 +1,11 @@
 # AI-Tools
 
-Skills et agents génériques, écrits une fois et recopiés pour Claude Code, Codex et Antigravity (le successeur de Gemini CLI pour les comptes personnels).
+Skills et agents génériques, écrits une fois et recopiés dans chaque projet au format des outils utilisés. Par défaut : Claude Code et GitHub Copilot.
 
 - `skills/<nom>/SKILL.md` : en-tête limité à `name` et `description`, chacun sur une seule ligne.
 - `agents/<nom>.md` : même en-tête, plus `read-only: true` si besoin.
 - `projects.txt` : les dépôts à tenir à jour.
+- `tools.txt` : les outils à alimenter (`claude`, `codex`, `antigravity`).
 - `sync.py` : recopie le tout dans un projet, avec le préfixe `shared-`.
 - `publish.sh` : lance `sync.py` sur chaque projet et ouvre une pull request en brouillon.
 - `template/` : `AGENTS.md` et `CLAUDE.md` de départ d'un nouveau projet.
@@ -35,6 +36,7 @@ Ensuite, chaque modification fusionnée dans `main` ouvre ou met à jour une pul
 
 - Les fichiers `shared-*` sont écrasés à chaque synchronisation : les modifier ici, jamais dans un projet.
 - La branche `sync/ai-tools` est réécrite à chaque changement : ne pas y ajouter de commit.
-- Les skills propres à un projet vont dans son dossier `.agents/skills`, sans le préfixe `shared-`.
+- Les skills propres à un projet vont dans son dossier `.claude/skills`, sans le préfixe `shared-`. Si Codex ou Antigravity est actif, les mettre dans `.agents/skills` : ils sont recopiés vers `.claude/skills`.
+- Copilot lit les skills de `.claude/skills`. Il lit les agents de `.claude/agents` dans VS Code ; sa ligne de commande et son agent cloud ne documentent que `.github/agents`.
 - En lecture seule, Claude Code et Antigravity limitent les outils ; Codex reçoit seulement la consigne.
 - En local : `python sync.py ../mon-projet`

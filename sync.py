@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Recopie les skills et agents communs dans un projet, pour Claude Code, Codex et Antigravity.
+"""Recopie les skills et agents communs dans un projet, pour les outils actifs de tools.txt.
 
 Usage : python sync.py CHEMIN_DU_PROJET
 
 Seuls les éléments préfixés par « shared- » sont remplacés ou supprimés.
-Les skills propres au projet (.agents/skills) sont recopiés vers .claude/skills.
+Si Codex ou Antigravity est actif en plus de Claude, les skills propres au projet
+(.agents/skills) sont aussi recopiés vers .claude/skills.
 """
 import json
 import shutil
@@ -13,6 +14,7 @@ from pathlib import Path
 
 SOURCE = Path(__file__).resolve().parent
 PREFIXE = "shared-"
+OUTILS = {"claude", "codex", "antigravity"}
 
 
 def lire(fichier):
@@ -30,6 +32,15 @@ def lire(fichier):
         if not entete.get(cle):
             sys.exit(f"{fichier} : champ « {cle} » manquant")
     return entete, morceaux[2].strip() + "\n"
+
+
+def lire_outils():
+    """Lit les outils actifs : un nom par ligne, « # » pour désactiver."""
+    lignes = (SOURCE / "tools.txt").read_text(encoding="utf-8").splitlines()
+    actifs = {ligne.strip() for ligne in lignes if ligne.strip() and not ligne.strip().startswith("#")}
+    if not actifs or actifs - OUTILS:
+        sys.exit(f"tools.txt : indiquer au moins un outil parmi {', '.join(sorted(OUTILS))}")
+    return actifs
 
 
 def ecrire(fichier, contenu):
@@ -52,6 +63,12 @@ def main():
     projet = Path(sys.argv[1]).resolve()
     communs, claude = projet / ".agents/skills", projet / ".claude/skills"
 
+    outils = lire_outils()
+    # Codex et Antigravity lisent tous deux .agents/skills.
+    cibles = [claude] if "claude" in outils else []
+    if outils & {"codex", "antigravity"}:
+        cibles.append(communs)
+
     # Tout est lu avant d'écrire : une erreur ne laisse pas un projet à moitié à jour.
     skills = [(d, *lire(d / "SKILL.md")) for d in sorted((SOURCE / "skills").iterdir()) if d.is_dir()]
     agents = [lire(f) for f in sorted((SOURCE / "agents").glob("*.md"))]
@@ -61,11 +78,12 @@ def main():
 
     for dossier, entete, corps in skills:
         nom = PREFIXE + dossier.name
-        shutil.copytree(dossier, communs / nom)
-        ecrire(communs / nom / "SKILL.md",
-               f"---\nname: {nom}\ndescription: {texte(entete['description'])}\n---\n\n{corps}")
+        for cible in cibles:
+            shutil.copytree(dossier, cible / nom)
+            ecrire(cible / nom / "SKILL.md",
+                   f"---\nname: {nom}\ndescription: {texte(entete['description'])}\n---\n\n{corps}")
 
-    if communs.is_dir():
+    if len(cibles) == 2 and communs.is_dir():
         for dossier in communs.iterdir():
             if dossier.is_dir():
                 shutil.copytree(dossier, claude / dossier.name, dirs_exist_ok=True)
@@ -74,14 +92,17 @@ def main():
         nom, description = PREFIXE + entete["name"], texte(entete["description"])
         lecture_seule = entete.get("read-only") == "true"
         base = f"---\nname: {nom}\ndescription: {description}\n"
-        ecrire(projet / f".claude/agents/{nom}.md",
-               base + ("tools: Read, Grep, Glob\n" if lecture_seule else "") + f"---\n\n{corps}")
-        ecrire(projet / f".agents/agents/{nom}.md",
-               base + ("tools:\n  - read_file\n  - send_message\n" if lecture_seule else "") + f"---\n\n{corps}")
-        ecrire(projet / f".codex/agents/{nom}.toml",
-               f"name = {texte(nom)}\ndescription = {description}\ndeveloper_instructions = {texte(corps)}\n")
+        if "claude" in outils:
+            ecrire(projet / f".claude/agents/{nom}.md",
+                   base + ("tools: Read, Grep, Glob\n" if lecture_seule else "") + f"---\n\n{corps}")
+        if "antigravity" in outils:
+            ecrire(projet / f".agents/agents/{nom}.md",
+                   base + ("tools:\n  - read_file\n  - send_message\n" if lecture_seule else "") + f"---\n\n{corps}")
+        if "codex" in outils:
+            ecrire(projet / f".codex/agents/{nom}.toml",
+                   f"name = {texte(nom)}\ndescription = {description}\ndeveloper_instructions = {texte(corps)}\n")
 
-    print(f"{len(skills)} skill(s) et {len(agents)} agent(s) communs copiés dans {projet}")
+    print(f"{len(skills)} skill(s) et {len(agents)} agent(s) communs copiés dans {projet} pour {', '.join(sorted(outils))}")
 
 
 if __name__ == "__main__":

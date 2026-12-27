@@ -1,0 +1,10 @@
+# Outils à alimenter dans chaque projet. Enlever le « # » pour en activer un.
+
+# Claude Code, et GitHub Copilot qui lit aussi .claude
+claude
+
+# Codex : .agents/skills et .codex/agents
+# codex
+
+# Antigravity : .agents/skills et .agents/agents
+# antigravity
