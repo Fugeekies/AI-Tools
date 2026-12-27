@@ -32,6 +32,10 @@ Ensuite, chaque modification fusionnée dans `main` ouvre ou met à jour une pul
 2. Ajouter ce dépôt à la liste du jeton.
 3. Si le projet n'a pas d'`AGENTS.md`, y copier le contenu de `template/` et compléter les sections.
 
+## Hooks Git
+
+Les hooks de `.githooks/` sont copiés depuis [CI-Tools](https://github.com/Fugeekies/CI-Tools#hooks), à modifier là-bas. Ils cherchent les secrets et vérifient que les messages de commit suivent Conventional Commits. Après chaque clone : `git config core.hooksPath .githooks`. Il faut gitleaks sur le PC : `winget install -e --id Gitleaks.Gitleaks`.
+
 ## À savoir
 
 - Les fichiers `shared-*` sont écrasés à chaque synchronisation : les modifier ici, jamais dans un projet.
