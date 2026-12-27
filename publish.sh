@@ -28,13 +28,13 @@ publish() (
   else
     git switch --quiet -C "$branche"
     git -c user.name="AI-Tools" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-      commit --quiet -m "Synchronise les skills et agents communs"
+      commit --quiet -m "chore: synchronise les skills et agents communs"
     git push --quiet --force origin "$branche"
   fi
 
   if [ "$(gh pr list --repo "$depot" --head "$branche" --state open --json number --jq length)" = "0" ]; then
     options=(--repo "$depot" --base "$base" --head "$branche"
-      --title "Synchronise les skills et agents communs"
+      --title "chore: synchronise les skills et agents communs"
       --body "Copie automatique depuis AI-Tools. Passer la PR en « Ready for review » lance la CI.")
     # Les brouillons n'existent pas sur tous les dépôts privés gratuits.
     gh pr create --draft "${options[@]}" || gh pr create "${options[@]}"
