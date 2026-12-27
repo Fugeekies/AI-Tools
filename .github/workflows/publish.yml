@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["skills/**", "agents/**", "sync.py", "publish.sh", "projects.txt"]
+    paths: ["skills/**", "agents/**", "sync.py", "publish.sh", "projects.txt", "tools.txt"]
 permissions:
   contents: read
 concurrency:
