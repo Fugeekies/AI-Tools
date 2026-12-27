@@ -10,7 +10,7 @@ Skills et agents génériques, écrits une fois et recopiés dans chaque projet 
 - `publish.sh` : lance `sync.py` sur chaque projet et ouvre une pull request en brouillon.
 - `template/` : `AGENTS.md` et `CLAUDE.md` de départ d'un nouveau projet.
 
-**Ce dépôt est privé, mais ses skills et agents deviennent publics dès qu'ils sont copiés dans un projet public.** N'y mettre aucun secret.
+**Ce dépôt est public, avec son historique, ses PR et ses journaux d'Actions.** N'y mettre aucun secret ni donnée personnelle.
 
 ## Ce qui a sa place ici
 
