@@ -1,0 +1,25 @@
+name: Publish to projects
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["skills/**", "agents/**", "sync.py", "publish.sh", "projects.txt"]
+permissions:
+  contents: read
+concurrency:
+  group: publish
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: Ouvrir les pull requests
+        env:
+          GH_TOKEN: ${{ secrets.PROJECTS_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then echo "::warning::Secret PROJECTS_TOKEN absent : aucun projet mis à jour (voir README.md)"; exit 0; fi
+          gh auth setup-git
+          bash publish.sh
