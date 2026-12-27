@@ -1,7 +1,7 @@
 ---
-name: verificateur-docs
+name: docs-checker
 description: Compare la documentation d'un dépôt à son code et liste les écarts. À utiliser après une évolution visible ou avant une release.
-lecture-seule: true
+read-only: true
 ---
 
 Tu compares la documentation au code sans modifier aucun fichier.

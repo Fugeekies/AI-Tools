@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Ouvre ou met à jour une pull request de synchronisation dans chaque dépôt de projets.txt.
+# Ouvre ou met à jour une pull request de synchronisation dans chaque dépôt de projects.txt.
 # Demande gh et un GH_TOKEN qui a accès à ces dépôts.
 set -uo pipefail
 
@@ -8,7 +8,7 @@ travail="$(mktemp -d)"
 trap 'rm -rf "$travail"' EXIT
 branche="sync/ai-tools"
 
-publier() (
+publish() (
   set -e
   depot="$1"
   cd "$travail"
@@ -45,8 +45,8 @@ echecs=0
 while read -r depot || [ -n "$depot" ]; do
   case "$depot" in ""|"#"*) continue ;; esac
   # Lancé hors d'un « if » : sinon bash ignore le « set -e » de la fonction.
-  publier "$depot" </dev/null
+  publish "$depot" </dev/null
   if [ $? -ne 0 ]; then echo "::error::Échec pour $depot"; echecs=$((echecs + 1)); fi
   rm -rf "$travail/projet"
-done < <(tr -d '\r' < "$source_dir/projets.txt")
+done < <(tr -d '\r' < "$source_dir/projects.txt")
 [ "$echecs" -eq 0 ]

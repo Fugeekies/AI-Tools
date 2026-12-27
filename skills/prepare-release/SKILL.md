@@ -1,5 +1,5 @@
 ---
-name: preparer-version
+name: prepare-release
 description: Prépare la prochaine version d'un projet (numéro, notes, contrôles) sans la publier. À utiliser avant une release.
 ---
 

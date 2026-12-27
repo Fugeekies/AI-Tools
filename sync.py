@@ -3,7 +3,7 @@
 
 Usage : python sync.py CHEMIN_DU_PROJET
 
-Seuls les éléments préfixés par « commun- » sont remplacés ou supprimés.
+Seuls les éléments préfixés par « shared- » sont remplacés ou supprimés.
 Les skills propres au projet (.agents/skills) sont recopiés vers .claude/skills.
 """
 import json
@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 SOURCE = Path(__file__).resolve().parent
-PREFIXE = "commun-"
+PREFIXE = "shared-"
 
 
 def lire(fichier):
@@ -72,7 +72,7 @@ def main():
 
     for entete, corps in agents:
         nom, description = PREFIXE + entete["name"], texte(entete["description"])
-        lecture_seule = entete.get("lecture-seule") == "true"
+        lecture_seule = entete.get("read-only") == "true"
         base = f"---\nname: {nom}\ndescription: {description}\n"
         ecrire(projet / f".claude/agents/{nom}.md",
                base + ("tools: Read, Grep, Glob\n" if lecture_seule else "") + f"---\n\n{corps}")

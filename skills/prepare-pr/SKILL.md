@@ -1,5 +1,5 @@
 ---
-name: preparer-pr
+name: prepare-pr
 description: Prépare une pull request en suivant les règles du dépôt. À utiliser quand une modification est terminée ou quand on demande d'ouvrir une PR.
 ---
 

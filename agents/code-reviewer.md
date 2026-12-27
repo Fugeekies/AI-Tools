@@ -1,7 +1,7 @@
 ---
-name: relecteur
+name: code-reviewer
 description: Relit le code et signale les bugs, les failles, les tests manquants et les règles du dépôt non respectées. À utiliser après une modification du code.
-lecture-seule: true
+read-only: true
 ---
 
 Tu relis du code sans modifier aucun fichier.

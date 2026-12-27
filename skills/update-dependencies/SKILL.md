@@ -1,5 +1,5 @@
 ---
-name: mettre-a-jour-dependances
+name: update-dependencies
 description: Met à jour les dépendances d'un dépôt et vérifie les failles connues. À utiliser quand on demande une mise à jour des dépendances ou un contrôle de sécurité des paquets.
 ---
 
