@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Ouvre ou met à jour une pull request de synchronisation dans chaque dépôt de projects.txt.
+# Ouvre ou met à jour une pull request de synchronisation dans chaque dépôt de config/projects.txt.
 # Demande gh et un GH_TOKEN qui a accès à ces dépôts.
 set -uo pipefail
 
-source_dir="$(cd "$(dirname "$0")" && pwd)"
+source_dir="$(cd "$(dirname "$0")/.." && pwd)"
 travail="$(mktemp -d)"
 trap 'rm -rf "$travail"' EXIT
 branche="sync/ai-tools"
@@ -15,7 +15,7 @@ publish() (
   gh repo clone "$depot" projet -- --quiet --depth 1
   cd projet
   base="$(git branch --show-current)"
-  python3 "$source_dir/sync.py" .
+  python3 "$source_dir/scripts/sync.py" .
   for d in .agents .claude .codex; do
     if [ -d "$d" ] || [ -n "$(git ls-files "$d")" ]; then git add -A "$d"; fi
   done
@@ -48,5 +48,5 @@ while read -r depot || [ -n "$depot" ]; do
   publish "$depot" </dev/null
   if [ $? -ne 0 ]; then echo "::error::Échec pour $depot"; echecs=$((echecs + 1)); fi
   rm -rf "$travail/projet"
-done < <(tr -d '\r' < "$source_dir/projects.txt")
+done < <(tr -d '\r' < "$source_dir/config/projects.txt")
 [ "$echecs" -eq 0 ]

@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["skills/**", "agents/**", "sync.py", "publish.sh", "projects.txt", "tools.txt"]
+    paths: ["skills/**", "agents/**", "scripts/**", "config/**"]
 permissions:
   contents: read
 concurrency:
@@ -22,4 +22,4 @@ jobs:
         run: |
           if [ -z "$GH_TOKEN" ]; then echo "::warning::Secret PROJECTS_TOKEN absent : aucun projet mis à jour (voir README.md)"; exit 0; fi
           gh auth setup-git
-          bash publish.sh
+          bash scripts/publish.sh
