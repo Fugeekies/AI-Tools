@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Recopie les skills et agents communs dans un projet, pour les outils actifs de tools.txt.
+"""Recopie les skills et agents communs dans un projet, pour les outils actifs de config/tools.txt.
 
-Usage : python sync.py CHEMIN_DU_PROJET
+Usage : python scripts/sync.py CHEMIN_DU_PROJET
 
 Seuls les éléments préfixés par « shared- » sont remplacés ou supprimés.
 Si Codex ou Antigravity est actif en plus de Claude, les skills propres au projet
@@ -12,7 +12,7 @@ import shutil
 import sys
 from pathlib import Path
 
-SOURCE = Path(__file__).resolve().parent
+SOURCE = Path(__file__).resolve().parent.parent
 PREFIXE = "shared-"
 OUTILS = {"claude", "codex", "antigravity"}
 
@@ -36,7 +36,7 @@ def lire(fichier):
 
 def lire_outils():
     """Lit les outils actifs : un nom par ligne, « # » pour désactiver."""
-    lignes = (SOURCE / "tools.txt").read_text(encoding="utf-8").splitlines()
+    lignes = (SOURCE / "config/tools.txt").read_text(encoding="utf-8").splitlines()
     actifs = {ligne.strip() for ligne in lignes if ligne.strip() and not ligne.strip().startswith("#")}
     if not actifs or actifs - OUTILS:
         sys.exit(f"tools.txt : indiquer au moins un outil parmi {', '.join(sorted(OUTILS))}")

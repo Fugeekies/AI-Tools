@@ -4,11 +4,11 @@ Skills et agents génériques, écrits une fois et recopiés dans chaque projet 
 
 - `skills/<nom>/SKILL.md` : en-tête limité à `name` et `description`, chacun sur une seule ligne.
 - `agents/<nom>.md` : même en-tête, plus `read-only: true` si besoin.
-- `projects.txt` : les dépôts à tenir à jour.
-- `tools.txt` : les outils à alimenter (`claude`, `codex`, `antigravity`).
-- `sync.py` : recopie le tout dans un projet, avec le préfixe `shared-`.
-- `publish.sh` : lance `sync.py` sur chaque projet et ouvre une pull request en brouillon.
-- `template/` : `AGENTS.md`, `CLAUDE.md` et `docs/ROADMAP.md` de départ d'un nouveau projet.
+- `config/projects.txt` : les dépôts à tenir à jour.
+- `config/tools.txt` : les outils à alimenter (`claude`, `codex`, `antigravity`).
+- `scripts/sync.py` : recopie le tout dans un projet, avec le préfixe `shared-`.
+- `scripts/publish.sh` : lance `sync.py` sur chaque projet et ouvre une pull request en brouillon.
+- `templates/project/` : fichiers de départ d'un nouveau projet, selon la [structure commune](skills/organize-files/SKILL.md).
 
 **Ce dépôt est public, avec son historique, ses PR et ses journaux d'Actions.** N'y mettre aucun secret ni donnée personnelle.
 
@@ -16,10 +16,12 @@ Skills et agents génériques, écrits une fois et recopiés dans chaque projet 
 
 Un skill ou un agent entre dans ce dépôt seulement s'il sert tel quel dans un nouveau projet sans rapport avec les autres. Il ne cite aucun projet, langage, chemin, langue ou commande : il les lit dans l'`AGENTS.md` du projet. Le reste demeure dans le dépôt concerné, même si deux projets se ressemblent.
 
+Exception voulue : les formats communs à tous les projets, soit la feuille de route (`update-roadmap`) et la structure des dossiers (`organize-files`). Ces skills en sont la seule description.
+
 ## Mise en route
 
 1. Créer un jeton GitHub « fine-grained » (Settings > Developer settings) :
-   - dépôts : seulement ceux de `projects.txt` ;
+   - dépôts : seulement ceux de `config/projects.txt` ;
    - droits : **Contents** et **Pull requests** en lecture et écriture, rien d'autre.
 2. L'ajouter dans ce dépôt comme secret Actions `PROJECTS_TOKEN`.
 3. Lancer « Publish to projects » dans l'onglet Actions.
@@ -28,9 +30,9 @@ Ensuite, chaque modification fusionnée dans `main` ouvre ou met à jour une pul
 
 ## Ajouter un projet
 
-1. Ajouter `proprietaire/nom` à `projects.txt`.
+1. Ajouter `proprietaire/nom` à `config/projects.txt`.
 2. Ajouter ce dépôt à la liste du jeton.
-3. Si le projet n'a pas d'`AGENTS.md`, y copier le contenu de `template/` et compléter les sections.
+3. Si le projet n'a pas d'`AGENTS.md`, y copier le contenu de `templates/project/`, dossiers cachés compris, et compléter les sections.
 
 ## Hooks Git
 
@@ -43,4 +45,4 @@ Les hooks de `.githooks/` sont copiés depuis [CI-Tools](https://github.com/Fuge
 - Les skills propres à un projet vont dans son dossier `.claude/skills`, sans le préfixe `shared-`. Si Codex ou Antigravity est actif, les mettre dans `.agents/skills` : ils sont recopiés vers `.claude/skills`.
 - Copilot lit les skills de `.claude/skills`. Il lit les agents de `.claude/agents` dans VS Code ; sa ligne de commande et son agent cloud ne documentent que `.github/agents`.
 - En lecture seule, Claude Code et Antigravity limitent les outils ; Codex reçoit seulement la consigne.
-- En local : `python sync.py ../mon-projet`
+- En local : `python scripts/sync.py ../mon-projet`
