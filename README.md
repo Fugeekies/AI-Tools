@@ -8,7 +8,7 @@ Skills et agents génériques, écrits une fois et recopiés dans chaque projet 
 - `tools.txt` : les outils à alimenter (`claude`, `codex`, `antigravity`).
 - `sync.py` : recopie le tout dans un projet, avec le préfixe `shared-`.
 - `publish.sh` : lance `sync.py` sur chaque projet et ouvre une pull request en brouillon.
-- `template/` : `AGENTS.md` et `CLAUDE.md` de départ d'un nouveau projet.
+- `template/` : `AGENTS.md`, `CLAUDE.md` et `docs/ROADMAP.md` de départ d'un nouveau projet.
 
 **Ce dépôt est public, avec son historique, ses PR et ses journaux d'Actions.** N'y mettre aucun secret ni donnée personnelle.
 
