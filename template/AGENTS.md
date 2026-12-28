@@ -16,7 +16,7 @@ Les skills et agents communs lisent ici ce qui est propre au projet. Complète c
 
 ## Documentation
 
-À compléter : où elle se trouve, ce qui doit être mis à jour avec le code.
+À compléter : où elle se trouve, ce qui doit être mis à jour avec le code. La feuille de route est dans `docs/ROADMAP.md`.
 
 ## Versions
 
