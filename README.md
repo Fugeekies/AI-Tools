@@ -7,7 +7,7 @@ Skills et agents génériques, écrits une fois et recopiés dans chaque projet 
 - `config/projects.txt` : les dépôts à tenir à jour.
 - `config/tools.txt` : les outils à alimenter (`claude`, `codex`, `antigravity`).
 - `scripts/sync.py` : recopie le tout dans un projet, avec le préfixe `shared-`.
-- `scripts/publish.sh` : lance `sync.py` sur chaque projet et ouvre une pull request en brouillon.
+- `scripts/publish.sh` : lance `sync.py` sur chaque projet, ouvre une pull request et active sa fusion automatique.
 - `templates/project/` : fichiers de départ d'un nouveau projet, selon la [structure commune](skills/organize-files/SKILL.md).
 
 **Ce dépôt est public, avec son historique, ses PR et ses journaux d'Actions.** N'y mettre aucun secret ni donnée personnelle.
@@ -26,13 +26,23 @@ Exception voulue : les formats communs à tous les projets, soit la feuille de r
 2. L'ajouter dans ce dépôt comme secret Actions `PROJECTS_TOKEN`.
 3. Lancer « Publish to projects » dans l'onglet Actions.
 
-Ensuite, chaque modification fusionnée dans `main` ouvre ou met à jour une pull request par projet. La passer en « Ready for review » lance la CI du projet.
+Ensuite, chaque modification fusionnée dans `main` ouvre ou met à jour une pull request par projet. GitHub la fusionne seul quand les contrôles obligatoires du projet sont verts.
+
+**La relecture se fait donc ici, avant de fusionner dans `main`** : il n'y en a pas d'autre avant que les agents IA des projets suivent le nouveau texte.
+
+La PR reste ouverte, à fusionner à la main, si :
+
+- un contrôle obligatoire échoue ;
+- le projet n'a aucun contrôle obligatoire sur sa branche principale ;
+- « Allow auto-merge » n'est pas coché dans ses réglages (**Settings > General**) ;
+- sa branche principale a avancé entre-temps et ses règles exigent une PR à jour : relancer « Publish to projects ».
 
 ## Ajouter un projet
 
 1. Ajouter `proprietaire/nom` à `config/projects.txt`.
 2. Ajouter ce dépôt à la liste du jeton.
-3. Si le projet n'a pas d'`AGENTS.md`, y copier le contenu de `templates/project/`, dossiers cachés compris, et compléter les sections.
+3. Dans ses réglages, cocher « Allow auto-merge » et rendre obligatoires les contrôles qui doivent bloquer.
+4. Si le projet n'a pas d'`AGENTS.md`, y copier le contenu de `templates/project/`, dossiers cachés compris, et compléter les sections.
 
 ## Hooks Git
 

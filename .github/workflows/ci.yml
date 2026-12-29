@@ -20,3 +20,4 @@ jobs:
         with:
           persist-credentials: false
       - run: bash tests/sync.sh
+      - run: bash tests/publish.sh
